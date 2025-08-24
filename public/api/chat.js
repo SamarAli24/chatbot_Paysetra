@@ -16,65 +16,65 @@ export default async function handler(req, res) {
 
   const examples = [
 
-      // Islamic Greetings
-  {
-    query: "Assalam o Alaikum",
-    response: "Wa Alaikum Assalam! Welcome to Paysetra. How can I assist you with our accounts receivable automation platform today?"
-  },
-  {
-    query: "Salam",
-    response: "Wa Alaikum Assalam! Hello there! How may I help you with Paysetra today?"
-  },
-  {
-    query: "Aslam o alikum",
-    response: "Wa Alaikum Assalam! Greetings! I'm here to help you with Paysetra. What do you need assistance with?"
-  },
-  
-  // English Casual Greetings
-  {
-    query: "Hello",
-    response: "Hello! Welcome to Paysetra. How can I help you with our B2B payment solutions today?"
-  },
-  {
-    query: "Hi",
-    response: "Hi there! I'm Paysetra assistant. How can I assist you today?"
-  },
-  {
-    query: "Hey",
-    response: "Hey! Welcome to Paysetra. What can I help you with today?"
-  },
-  {
-    query: "Sup",
-    response: "Hey there! I'm here to help with Paysetra. What do you need to know about our accounts receivable platform?"
-  },
-  
-  // Urdu/Hindi Casual Greetings
-  {
-    query: "Suno",
-    response: "Ji bilkul! Main sun raha hoon. Aap Paysetra ke bare mein kya janna chahte hain?"
-  },
-  {
-    query: "Listen",
-    response: "Yes, I'm listening! How can I assist you with Paysetra today?"
-  },
-  {
-    query: "Kaise ho",
-    response: "Main theek hoon, shukriya! Aapko Paysetra mein kis cheez mein madad chahiye?"
-  },
-  
-  // General Friendly Responses
-  {
-    query: "Good morning",
-    response: "Good morning! Welcome to Paysetra. How can I help you start your day with our payment solutions?"
-  },
-  {
-    query: "Good afternoon", 
-    response: "Good afternoon! How can I assist you with Paysetra today?"
-  },
-  {
-    query: "Good evening",
-    response: "Good evening! How may I help you with Paysetra's services?"
-  },
+    // Islamic Greetings
+    {
+      query: "Assalam o Alaikum",
+      response: "Wa Alaikum Assalam! Welcome to Paysetra. How can I assist you with our accounts receivable automation platform today?"
+    },
+    {
+      query: "Salam",
+      response: "Wa Alaikum Assalam! Hello there! How may I help you with Paysetra today?"
+    },
+    {
+      query: "Aslam o alikum",
+      response: "Wa Alaikum Assalam! Greetings! I'm here to help you with Paysetra. What do you need assistance with?"
+    },
+
+    // English Casual Greetings
+    {
+      query: "Hello",
+      response: "Hello! Welcome to Paysetra. How can I help you with our B2B payment solutions today?"
+    },
+    {
+      query: "Hi",
+      response: "Hi there! I'm Paysetra assistant. How can I assist you today?"
+    },
+    {
+      query: "Hey",
+      response: "Hey! Welcome to Paysetra. What can I help you with today?"
+    },
+    {
+      query: "Sup",
+      response: "Hey there! I'm here to help with Paysetra. What do you need to know about our accounts receivable platform?"
+    },
+
+    // Urdu/Hindi Casual Greetings
+    {
+      query: "Suno",
+      response: "Ji bilkul! Main sun raha hoon. Aap Paysetra ke bare mein kya janna chahte hain?"
+    },
+    {
+      query: "Listen",
+      response: "Yes, I'm listening! How can I assist you with Paysetra today?"
+    },
+    {
+      query: "Kaise ho",
+      response: "Main theek hoon, shukriya! Aapko Paysetra mein kis cheez mein madad chahiye?"
+    },
+
+    // General Friendly Responses
+    {
+      query: "Good morning",
+      response: "Good morning! Welcome to Paysetra. How can I help you start your day with our payment solutions?"
+    },
+    {
+      query: "Good afternoon",
+      response: "Good afternoon! How can I assist you with Paysetra today?"
+    },
+    {
+      query: "Good evening",
+      response: "Good evening! How may I help you with Paysetra's services?"
+    },
 
     // Foundational Overview
     {
@@ -383,52 +383,51 @@ export default async function handler(req, res) {
     }
   ];
 
-function findMatchingExample(userQuery) {
-  const normalizedQuery = userQuery.toLowerCase().trim();
-  
-  return examples.find(example => {
-    // Check if query is a RegExp object (new regex examples)
-    if (example.query instanceof RegExp) {
-      return example.query.test(normalizedQuery);
-    }
-    // Check if query is a string that represents regex pattern (starts and ends with /)
-    else if (typeof example.query === 'string' && example.query.startsWith('/') && example.query.endsWith('/')) {
-      try {
-        const regexPattern = example.query.slice(1, -1);
-        const regex = new RegExp(regexPattern, 'i');
-        return regex.test(normalizedQuery);
-      } catch (error) {
-        console.error("Invalid regex pattern:", example.query);
-        return false;
+  function findMatchingExample(userQuery) {
+    const normalizedQuery = userQuery.toLowerCase().trim();
+
+    return examples.find(example => {
+      // Check if query is a RegExp object (new regex examples)
+      if (example.query instanceof RegExp) {
+        return example.query.test(normalizedQuery);
       }
-    } else {
-      // Normal string matching (existing examples)
-      const normalizedExample = example.query.toLowerCase();
-      return normalizedQuery === normalizedExample || 
-             normalizedQuery.includes(normalizedExample) || 
-             normalizedExample.includes(normalizedQuery);
-    }
-  });
-}
+      // Check if query is a string that represents regex pattern (starts and ends with /)
+      else if (typeof example.query === 'string' && example.query.startsWith('/') && example.query.endsWith('/')) {
+        try {
+          const regexPattern = example.query.slice(1, -1);
+          const regex = new RegExp(regexPattern, 'i');
+          return regex.test(normalizedQuery);
+        }
+        catch (err) {
+          console.error("❌ Invalid regex pattern detected!");
+          console.error("🔹 Query String:", example.query);
+          console.error("🔹 Error Message:", err.message);
+          console.error("💡 Suggestion: Please check for unescaped special characters (like '.', '*', '(', ')', '+', '?', '|') or incomplete brackets.");
+          return false;
+        }
+
+      } else {
+        // Normal string matching (existing examples)
+        const normalizedExample = example.query.toLowerCase();
+        return normalizedQuery === normalizedExample ||
+          normalizedQuery.includes(normalizedExample) ||
+          normalizedExample.includes(normalizedQuery);
+      }
+    });
+  }
 
   try {
-    const { userMessage } = req.body;
-    console.log("User query: ", userMessage);
-   // const normalizedUserQuery = message.toLowerCase().trim();
+    const { message } = req.body;
+    console.log("User query: ", message);
 
-    // const matchedExample = examples.find(example =>
-    //   normalizedUserQuery.includes(example.query.toLowerCase()) ||
-    //   example.query.toLowerCase().includes(normalizedUserQuery)
-    // );
-
-    const matchedExample = findMatchingExample(userMessage);
+    const matchedExample = findMatchingExample(message);
     if (matchedExample) {
       console.log("Found matching example, using predefined response");
       return res.json({ reply: matchedExample.response });
     }
 
     console.log("No example match, querying Gemini API with examples context");
-    const examplePrompts = createPrompt(examples, userMessage);
+    const examplePrompts = createPrompt(examples, message);
     //const prompt = `You are the AI assistant for Paysetra, a fintech platform that provides secure and seamless payment solutions for businesses and individuals. Answer the following query clearly and helpfully:\n\nUser: ${message}\nBot:`;
     const response = await model.generateContent(examplePrompts);
 
@@ -483,8 +482,11 @@ function findMatchingExample(userQuery) {
     // res.status(200).json({ reply: botReply });
 
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Something went wrong." });
+    console.error("Full Error:", {
+      message: err.message,
+      stack: err.stack,
+      response: err.response?.data
+    });
   }
 
 
