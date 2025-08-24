@@ -10,7 +10,7 @@ const port = 3000;
 // Gemini API configuration
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(AI_CONFIG.KEY);
+const genAI = new GoogleGenerativeAI("AIzaSyAzrXfV6Mb9p5zdDIrEGtV-nhGgtY-IX4g");
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 let totalPromptTokens = 0;
 let totalCandidatesTokens = 0;
