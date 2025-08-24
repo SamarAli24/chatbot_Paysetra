@@ -1,7 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { AI_CONFIG } from "../../config.js";
 
-const genAI = new GoogleGenerativeAI("AIzaSyAzrXfV6Mb9p5zdDIrEGtV-nhGgtY-IX4g");
+//AIzaSyAzrXfV6Mb9p5zdDIrEGtV-nhGgtY-IX4g
+const genAI = new GoogleGenerativeAI("AIzaSyAqvObEFhY-GhtZYcMxEQcuR5KUXU3BNPU");
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 let totalPromptTokens = 0;
 let totalCandidatesTokens = 0;
