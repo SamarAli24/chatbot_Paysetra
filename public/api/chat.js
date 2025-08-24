@@ -412,8 +412,8 @@ function findMatchingExample(userQuery) {
 }
 
   try {
-    const { message } = req.body;
-    console.log("User query: ", message);
+    const { userMessage } = req.body;
+    console.log("User query: ", userMessage);
    // const normalizedUserQuery = message.toLowerCase().trim();
 
     // const matchedExample = examples.find(example =>
@@ -428,7 +428,7 @@ function findMatchingExample(userQuery) {
     }
 
     console.log("No example match, querying Gemini API with examples context");
-    const examplePrompts = createPrompt(examples, message);
+    const examplePrompts = createPrompt(examples, userMessage);
     //const prompt = `You are the AI assistant for Paysetra, a fintech platform that provides secure and seamless payment solutions for businesses and individuals. Answer the following query clearly and helpfully:\n\nUser: ${message}\nBot:`;
     const response = await model.generateContent(examplePrompts);
 
