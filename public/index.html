@@ -469,7 +469,7 @@
         document.getElementById("user-input").value = "";
 
         // Send message to backend
-        fetch("/api/chat", {
+        fetch("/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: userInput }),
